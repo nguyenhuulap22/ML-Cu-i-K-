@@ -1,0 +1,19 @@
+Model,Feature Set,TN,FP,FN,TP
+Logistic Regression,Original,28,5,2,26
+Logistic Regression,Original + DT,28,5,2,26
+K-Nearest Neighbors,Original,29,4,3,25
+K-Nearest Neighbors,Original + DT,29,4,1,27
+Gaussian Naive Bayes,Original,19,14,3,25
+Gaussian Naive Bayes,Original + DT,28,5,2,26
+Support Vector Machine,Original,28,5,2,26
+Support Vector Machine,Original + DT,29,4,3,25
+Decision Tree,Original,29,4,4,24
+Decision Tree,Original + DT,25,8,5,23
+Random Forest,Original,27,6,2,26
+Random Forest,Original + DT,26,7,2,26
+AdaBoost,Original,28,5,1,27
+AdaBoost,Original + DT,28,5,1,27
+Gradient Boosting,Original,27,6,2,26
+Gradient Boosting,Original + DT,28,5,2,26
+XGBoost,Original,25,8,2,26
+XGBoost,Original + DT,25,8,2,26
