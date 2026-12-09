@@ -38,7 +38,6 @@ Tổng cộng 16 cấu hình thực nghiệm được xây dựng từ 8 mô hì
 - Nhãn 0: Không mắc bệnh.
 - Nhãn 1: Mắc bệnh.
 
-Nguồn dữ liệu: https://doi.org/10.24432/C52P4X
 
 ## 5. Yêu cầu môi trường
 
