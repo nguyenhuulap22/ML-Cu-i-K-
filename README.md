@@ -1,136 +1,104 @@
 # Heart Disease Research
 
-Du an Python phan tich va danh gia cac mo hinh hoc may du doan benh tim tren bo du lieu Cleveland Heart Disease. Chuong trinh:
+## 1. Giới thiệu
 
-- Kiem tra va tien xu ly du lieu.
-- Truc quan hoa phan phoi, ngoai lai va moi quan he giua cac dac trung.
-- So sanh 8 mo hinh voi 2 bo dac trung:
-  - `Original`: cac dac trung goc.
-  - `Original + DT`: bo dac trung goc sau khi lua chon bang Decision Tree.
-- Danh gia bang Stratified 5-Fold Cross-Validation.
-- Danh gia tren tap Test va giai thich mo hinh bang SHAP.
+Dự án phân tích và dự đoán bệnh tim mạch bằng các thuật toán học máy trên bộ dữ liệu Cleveland Heart Disease.
 
-## Mo hinh su dung
+## 2. Nội dung nghiên cứu
 
-| Mo hinh |
-|---|
-| Logistic Regression |
-| K-Nearest Neighbors |
-| Gaussian Naive Bayes |
-| Support Vector Machine |
-| Random Forest |
-| AdaBoost |
-| Gradient Boosting |
-| XGBoost |
+- Phân tích khám phá và tiền xử lý dữ liệu.
+- Trực quan hóa phân bố và mối tương quan giữa các đặc trưng.
+- So sánh 8 thuật toán trên 2 bộ đặc trưng:
+  - Original: Bộ đặc trưng ban đầu.
+  - Original + DT: Bộ đặc trưng được lựa chọn bằng Decision Tree.
+- Đánh giá bằng Stratified 5-Fold Cross-Validation và tập kiểm thử độc lập.
+- Giải thích kết quả dự đoán bằng SHAP.
 
-Moi mo hinh duoc kich hoat voi hai bo dac trung nen du an thuc hien tong cong 16 thí nghiem.
+## 3. Các mô hình học máy
 
-## Cau truc thu muc
+| STT | Mô hình |
+|---|---|
+| 1 | Logistic Regression |
+| 2 | K-Nearest Neighbors |
+| 3 | Gaussian Naive Bayes |
+| 4 | Support Vector Machine |
+| 5 | Random Forest |
+| 6 | AdaBoost |
+| 7 | Gradient Boosting |
+| 8 | XGBoost |
 
-```text
-Heart-Disease-Research/
-|-- main.py
-|-- requirements.txt
-|-- README.md
-|-- data/
-|   `-- raw/
-|       `-- processed.cleveland.data
-|-- results/
-|   |-- cv_metrics_*.csv
-|   |-- test_metrics_*.csv
-|   |-- test_confusion_matrices_*.csv
-|   `-- shap_summary_*.png
-`-- .venv/
-```
+Tổng cộng 16 cấu hình thực nghiệm được xây dựng từ 8 mô hình và 2 bộ đặc trưng.
 
-## Yeu cau
+## 4. Bộ dữ liệu
 
-- Windows 10 hoac Windows 11
-- Python 3.11
-- pip
+- Nguồn: UCI Machine Learning Repository – Cleveland Heart Disease.
+- Số lượng: 303 hồ sơ bệnh nhân.
+- Số đặc trưng đầu vào: 13.
+- Tỷ lệ Train/Test: 80/20.
+- Nhãn 0: Không mắc bệnh.
+- Nhãn 1: Mắc bệnh.
 
-Ma du an da duoc kiem tra voi Python 3.11.0.
+Nguồn dữ liệu: https://doi.org/10.24432/C52P4X
 
-## Cai dat tren Windows
+## 5. Yêu cầu môi trường
 
-Mo PowerShell, di chuyen den thu muc project va tao moi truong ao:
+- Windows 10 hoặc Windows 11.
+- Python 3.11.
+- pip.
+
+## 6. Cài đặt và chạy chương trình
+
+**Bước 1: Tải mã nguồn**
 
 ```powershell
-cd "C:\Users\Asus\Downloads\ML_CuoiKy\ML_CuoiKy\Heart-Disease-Research"
+git clone https://github.com/nguyenhuulap22/ML-Cu-i-K-.git
+cd "ML-Cu-i-K-/ML_CuoiKy/Heart-Disease-Research"
+```
 
+**Bước 2: Tạo môi trường ảo và cài đặt thư viện**
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Neu Windows hien thong bao cam chay script khi kich hoat moi truong ao, chay lenh sau trong PowerShell roi thu lai:
+Nếu PowerShell chặn kích hoạt môi trường ảo:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-## Chay chuong trinh
-
-Sau khi da kich hoat `.venv`:
+**Bước 3: Chạy chương trình**
 
 ```powershell
 python main.py
 ```
 
-Co the chay truc tiep bang Python trong moi truong ao ma khong can kich hoat:
+## 7. Các chỉ số đánh giá
 
-```powershell
-.\.venv\Scripts\python.exe .\main.py
-```
-
-Neu may khong co giao dien do hoa hoac muon chay khong mo cua so bieu do:
-
-```powershell
-$env:MPLBACKEND="Agg"
-.\.venv\Scripts\python.exe .\main.py
-```
-
-Khi chay o che do thong thuong, cac cua so Matplotlib se mo trong tung buoc truc quan hoa.
-
-## Du lieu
-
-Bo du lieu duoc doc tu:
-
-```text
-data/raw/processed.cleveland.data
-```
-
-Bien muc tieu la `target`, duoc tao tu bien goc `num`:
-
-- `target = 0`: khong mac benh tim.
-- `target = 1`: mac benh tim.
-
-Du lieu duoc chia theo ti le 80% cho Train va 20% cho Test, co su dung phan lop phan tang.
-
-## Chi so danh gia
-
-Chuong trinh tinh cac chi so:
-
-- ROC-AUC
-- Average Precision
-- F1-score
 - Precision
 - Recall
+- F1-score
+- ROC-AUC
+- Average Precision (AP)
 
-Cross-Validation su dung 5 fold phan tang voi seed `42`.
+Quá trình Cross-Validation sử dụng 5 fold phân tầng với seed 42.
 
-## Ket qua
+## 8. Kết quả thực nghiệm
 
-Moi lan chay se tao cac file moi trong thu muc `results/` ma khong ghi de ket qua cu:
+Kết quả được lưu trong thư mục `results/` sau mỗi lần chạy.
 
-| Loai file | Noi dung |
+| Tệp kết quả | Nội dung |
 |---|---|
-| `cv_metrics_with_average_precision_*.csv` | KET qua trung binh va do lech chuan cua cac thí nghiem CV |
-| `test_metrics_*.csv` | Ket qua danh gia tren tap Test |
-| `test_confusion_matrices_*.csv` | Ma tran nham lan tren tap Test |
-| `shap_summary_beeswarm_*.png` | Bieu do SHAP cua mo hinh tot nhat theo CV ROC-AUC |
-| `results/figures/*.png` | Bieu do so sanh cac mo hinh va duong ROC/Precision-Recall |
+| `cv_metrics_*.csv` | Kết quả Cross-Validation |
+| `test_metrics_*.csv` | Kết quả trên tập kiểm thử |
+| `test_confusion_matrices_*.csv` | Ma trận nhầm lẫn |
+| `shap_summary_beeswarm_*.png` | Biểu đồ giải thích mô hình được lựa chọn theo CV ROC-AUC |
+| `figures/*.png` | Biểu đồ so sánh hiệu suất mô hình |
 
-Phan mem chi ho tro nghien cuu va day hoc; ket qua khong duoc su dung thay the chan doan cua bac si.
+## 9. Lưu ý
+
+Dự án phục vụ mục đích học tập và nghiên cứu. Kết quả dự đoán không thay thế chẩn đoán của bác sĩ.
